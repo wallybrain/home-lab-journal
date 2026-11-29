@@ -2,7 +2,7 @@
 
 Nov 29, 2026
 
-A summary of a small home lab built over five days, 25 to 29 November 2026: what runs where, why it is arranged that way where I have a reason, and how several Claude assistants fit into the work. It is written for readers who know this territory and can judge which choices are sensible. Security details are left out on purpose.
+This repository is a journal of my home lab, a small Proxmox setup for tinkering and learning. It records what runs where, why I arranged it that way where I have a reason, and how several Claude assistants help with the work. It is not a how-to guide, and security details are left out on purpose.
 
 The lab is for tinkering and learning. I chose Proxmox over plain Ubuntu with virtualization on it because I wanted a flexible, self-contained place to experiment that I could reach from anywhere. I also want its offline library to stay usable when the internet is down.
 
