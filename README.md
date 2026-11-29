@@ -4,7 +4,7 @@ Nov 29, 2026
 
 This repository is a journal of my home lab, a small Proxmox setup for tinkering and learning. It records what runs where, why I arranged it that way where I have a reason, and how several Claude assistants help with the work. It is not a how-to guide, and security details are left out on purpose.
 
-The lab is for tinkering and learning. I chose Proxmox over plain Ubuntu with virtualization on it because I wanted a flexible, self-contained place to experiment that I could reach from anywhere. I also want its offline library to stay usable when the internet is down.
+I chose Proxmox over plain Ubuntu with virtualization on it because I wanted a flexible, self-contained place to experiment that I could reach from anywhere. I also want its offline library to stay usable when the internet is down.
 
 Proxmox went in on the 25th, with Tailscale. Pi-hole and backups followed on the 26th, and the Caddy VM and Home Assistant dashboard on the 27th. The 28th brought a storage move, the offline library and shared notes. Local names arrived on the 29th.
 
