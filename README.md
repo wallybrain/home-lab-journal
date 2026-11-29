@@ -1,4 +1,4 @@
-# Home Lab Journal (draft)
+# Home Lab Journal 
 
 Nov 29, 2026
 
