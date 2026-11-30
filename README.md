@@ -114,3 +114,5 @@ I applied one name first, then the rest. All 13 passed the script's test, and I 
 - Still open: what belongs off-site, and whether to make the names work remotely.
 
 Much of this is only days old, and not all of it has been tested.
+
+**2026-11-30:** Some lab app names can now be used away from home through Tailscale, with routes limited to the name server and the reverse proxy. One name was reported working over a phone hotspot; the others are untested. A rented server on the same Tailscale network was also restricted from starting connections to other devices, and a before-and-after test was reported successful.
