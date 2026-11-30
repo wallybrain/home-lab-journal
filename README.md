@@ -49,7 +49,7 @@ flowchart LR
     T -.->|"to an address and port,<br/>skipping Pi-hole and Caddy"| U
 ```
 
-Away from the lab network, the way in is Tailscale, installed on selected machines. I questioned whether a subnet router was worth the added complexity when I can simply join the lab network, and moved on without one. So the friendly names are not expected to work over Tailscale alone. A subnet route with split DNS could change that, but it is not decided.
+Away from the lab network, the way in is Tailscale, installed on selected machines. I first questioned whether a subnet router was worth the added complexity when I can simply join the lab network, and moved on without one. On 30 November I added one, limited to the name server and the reverse proxy, with split DNS so that lab names can resolve away from home. One name has been reported working that way.
 
 ## Working with several Claudes
 
@@ -111,7 +111,7 @@ I applied one name first, then the rest. All 13 passed the script's test, and I 
 - The 13 local names are in place, with 12 opened in a browser.
 - Using the offline library without internet has not been tried.
 - A weekly scheduled task to refresh the address spreadsheet from the notes is set up but has not been seen to run.
-- Still open: what belongs off-site, and whether to make the names work remotely.
+- Still open: what belongs off-site, and testing the other names away from home.
 
 Much of this is only days old, and not all of it has been tested.
 
