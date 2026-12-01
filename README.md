@@ -2,13 +2,13 @@
 
 Nov 29, 2026
 
-I've always been interested in learning how to set up a basic server with virtualization on a cheap desktop. With language models like Claude now as sophisticated as they are, I could accomplish in four days what I think would previously have taken me a few weeks.
+I've always been interested in learning how to set up a basic server with virtualization on a cheap desktop. With language models like Claude now as sophisticated as they are, I could accomplish in four days what I think would otherwise have taken me a few weeks of eight-hour days, if not longer.
 
 Claude was central to that from the first evening. In the Claude app it took me step by step through the Proxmox install, from preparing the USB stick and BIOS settings to a first virtual machine. The next day it guided me through Pi-hole, getting files off an old drive, and encrypted backups, first local and then in the cloud, working through the errors with me. Claude also wrote the storage migration script, and PVE Claude later wrote the one that automates the local names.
 
 By the 28th I was getting confused carrying messages between assistants and asked for an easier way. Claude proposed one shared set of notes, which grew into the arrangement described below.
 
-These tools all have public documentation. The hard part on my own would have been fitting it to my hardware and network, working out what each error meant and keeping track of what had been done. Some of it, the naming script especially, I might not have managed at all. I still chose what to build, typed commands by hand and approved changes. I installed Project Nomad with its installer and found a fault by clicking that Claude had not foreseen. Claude drafted this journal, including this introduction, at my request.
+These tools all have public documentation. The hard part on my own would have been fitting it to my hardware and network, working out what each error meant and keeping track of what had been done. The naming script especially would have taken me a lot of study. I still chose what to build, typed commands by hand and approved changes. I installed Project Nomad with its installer and found a fault by clicking that Claude had not foreseen. Claude drafted this journal, including this introduction, at my request.
 
 This repository is a journal of that lab. It keeps a record of what I have running, the reasoning behind some of those choices, and how several Claude assistants help me put it all together. It is not a how-to guide, and security details are left out on purpose.
 
