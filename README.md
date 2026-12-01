@@ -8,7 +8,7 @@ Claude was central to that from the first evening. In the Claude app it took me 
 
 By the 28th I was getting confused carrying messages between assistants and asked for an easier way. Claude proposed one shared set of notes, which grew into the arrangement described below.
 
-These tools all have public documentation. The hard part on my own would have been fitting it to my hardware and network, working out what each error meant and keeping track of what had been done. The naming script especially would have taken me a lot of study. I still chose what to build, typed commands by hand and approved changes. I installed Project Nomad with its installer and found a fault by clicking that Claude had not foreseen. Claude drafted this journal, including this introduction, at my request.
+These tools all have public documentation. The hard part on my own would have been fitting it to my hardware and network, working out what each error meant and keeping track of what had been done. The naming script especially would have taken me a lot of study. I still chose what to build, typed commands by hand and approved changes. I installed Project Nomad with its installer and found a fault by clicking that Claude had not foreseen. Claude drafted all of this journal at my request, including this introduction, and I shaped it with my edits. The technical explanations are largely in Claude's words, and I am still learning what some of them mean.
 
 This repository is a journal of that lab. It keeps a record of what I have running, the reasoning behind some of those choices, and how several Claude assistants help me put it all together. It is not a how-to guide, and security details are left out on purpose.
 
