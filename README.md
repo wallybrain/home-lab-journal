@@ -2,7 +2,15 @@
 
 Nov 29, 2026
 
-This repository is a journal of my home lab, a small Proxmox setup for tinkering and learning. It keeps a record of what I have running in the lab, the reasoning behind some of those choices, and how several Claude assistants help me put it all together. It is not a how-to guide, and security details are left out on purpose.
+I've always been interested in learning how to set up a basic server with virtualization on a cheap desktop. With language models like Claude now as sophisticated as they are, I could accomplish in four days what I think would previously have taken me a few weeks.
+
+Claude was central to that from the first evening. In the Claude app it took me step by step through the Proxmox install, from preparing the USB stick and BIOS settings to a first virtual machine. The next day it guided me through Pi-hole, getting files off an old drive, and encrypted backups, first local and then in the cloud, working through the errors with me. Claude also wrote the storage migration script, and PVE Claude later wrote the one that automates the local names.
+
+By the 28th I was getting confused carrying messages between assistants and asked for an easier way. Claude proposed one shared set of notes, which grew into the arrangement described below.
+
+These tools all have public documentation. The hard part on my own would have been fitting it to my hardware and network, working out what each error meant and keeping track of what had been done. Some of it, the naming script especially, I might not have managed at all. I still chose what to build, typed commands by hand and approved changes. I installed Project Nomad with its installer and found a fault by clicking that Claude had not foreseen. Claude drafted this journal, including this introduction, at my request.
+
+This repository is a journal of that lab. It keeps a record of what I have running, the reasoning behind some of those choices, and how several Claude assistants help me put it all together. It is not a how-to guide, and security details are left out on purpose.
 
 I chose Proxmox over plain Ubuntu with virtualization on it because I wanted a flexible, self-contained place to experiment that I could reach from anywhere. I also want its offline library to stay usable when the internet is down.
 
@@ -29,7 +37,7 @@ Nomad's storage did not belong on the small system disk, so it moved to a 500 GB
 
 Proxmox Backup Server backs up every guest nightly to a local 2 TB drive, encrypted, keeping 7 daily, 4 weekly and 3 monthly versions. The host's settings are backed up separately. A nightly sync then copies the newest snapshot of each to Cloudflare R2, which keeps 7 daily versions. The encryption key is also kept somewhere that does not depend on the lab.
 
-Cloud cost is the part that was underestimated. The early figure was about 2 US dollars a month. Once the library was in, the projection rose to about 332 GB, roughly 5 dollars a month. That is a projection, not a bill. Most of the growth can be downloaded again, so whether it belongs off-site at all is an open question.
+Cloud cost was underestimated. Claude's early figure was about 2 US dollars a month. Once the library was in, the projection rose to about 332 GB, roughly 5 dollars a month. That was a projection, not a bill. On 29 November I left the large data disk out of new backups. The next backup run has not been checked.
 
 ## Names and remote access
 
@@ -104,14 +112,15 @@ I applied one name first, then the rest. All 13 passed the script's test, and I 
 
 - **HTTPS.** The first name the script created looked dead: Chrome reported a refused connection. It had tried HTTPS, and these names only answer HTTP.
 - **Self-built links.** Project Nomad builds each app link from the hostname you used to reach it, plus the app's port. Opened by its new name, its links pointed at Caddy on ports it does not serve. Claude had not foreseen this; I found it by clicking, and Claude traced it in Nomad's source. The fix was a custom URL for each app in Nomad. It applies however Nomad is reached, so those links will probably fail on devices that do not use Pi-hole, and a rename now has to be repeated in Nomad by hand.
-- **A wrong protocol.** One app had been listed as HTTP when it serves HTTPS. The script's preview exposed the error, and the name was dropped.
+- **A wrong protocol.** Claude's spreadsheet listed one app as HTTP when it serves HTTPS. The script's preview exposed the error, and the name was dropped.
+- **A time estimate.** Claude put the first cloud upload of the library at about 7 hours. A later measurement pointed to about 15.
 
 ## Where it stands
 
 - The 13 local names are in place, with 12 opened in a browser.
 - Using the offline library without internet has not been tried.
-- A weekly scheduled task to refresh the address spreadsheet from the notes is set up but has not been seen to run.
-- Still open: what belongs off-site, and testing the other names away from home.
+- A weekly scheduled task to refresh the address spreadsheet first ran on 29 November and reported success. Its changes have not been reviewed here.
+- Still open: testing the other names away from home, and checking backups since the large disk was left out.
 
 Much of this is only days old, and not all of it has been tested.
 
