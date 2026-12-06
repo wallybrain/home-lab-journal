@@ -29,7 +29,10 @@ A Dell OptiPlex 7050 with 16 GB of RAM runs Proxmox VE on a VLAN set aside for t
 | Ubuntu | VM, 4 cores, 6 GB | Docker apps, managed through Project Nomad |
 | Pi-hole | LXC, 1 core, 512 MB | Local DNS for lab names |
 | Caddy | Debian VM, 1 core, 1 GB | Reverse proxy |
-| Home Assistant OS | VM, 2 cores, 4 GB | Home automation |
+| Home Assistant OS | VM, 2 cores, 4 GB | Home automation (switched off for now) |
+| Alpine Linux | LXC, 1 core, 256 MB | Checks the HTTPS names on a schedule |
+| Strudel build | LXC, 2 cores, 2 GB | Builds the Strudel web app |
+| Kali Linux | VM, 3 GB | Offline security practice |
 
 ## Storage and the offline library
 
@@ -39,13 +42,13 @@ Nomad's storage did not belong on the small system disk, so it moved to a 500 GB
 
 ## Backups
 
-Proxmox Backup Server backs up every guest nightly to a local 2 TB drive, encrypted, keeping 7 daily, 4 weekly and 3 monthly versions. The host's settings are backed up separately. A nightly sync then copies the newest snapshot of each to Cloudflare R2, which keeps 7 daily versions. The encryption key is also kept somewhere that does not depend on the lab.
+Proxmox Backup Server backs up every guest except the practice VM nightly to a local 2 TB drive, encrypted, keeping 7 daily, 4 weekly and 3 monthly versions. The host's settings are backed up separately. A nightly sync then copies the newest snapshot of each to Cloudflare R2, which keeps 7 daily versions. The encryption key is also kept somewhere that does not depend on the lab.
 
-Cloud cost was underestimated. Claude's early figure was about 2 US dollars a month. Once the library was in, the projection rose to about 332 GB, roughly 5 dollars a month. That was a projection, not a bill. On 29 November I left the large data disk out of new backups. The next backup run has not been checked.
+Cloud cost was underestimated. Claude's early figure was about 2 US dollars a month. Once the library was in, the projection rose to about 332 GB, roughly 5 dollars a month. That was a projection, not a bill. On 29 November I left the large data disk out of new backups. On 5 December the previous night's local, host and cloud jobs were checked and had succeeded.
 
 ## Names and remote access
 
-Apps were first reached by address and port number. Now Pi-hole answers each app's .home.arpa name with Caddy's address, and Caddy routes by name to the right port on the Ubuntu VM. These names serve plain HTTP for now, and apps that need HTTPS were left out.
+Apps were first reached by address and port number. Now Pi-hole answers each app's .home.arpa name with Caddy's address, and Caddy routes by name to the right port on the Ubuntu VM. These short names serve plain HTTP. On 4 December I added a second set with real HTTPS certificates, using a domain I bought. Caddy proves ownership through the DNS provider, so the router does not have to be opened to the internet for it.
 
 ```mermaid
 flowchart LR
@@ -61,7 +64,7 @@ flowchart LR
     T -.->|"to an address and port,<br/>skipping Pi-hole and Caddy"| U
 ```
 
-Away from the lab network, the way in is Tailscale, installed on selected machines. I first questioned whether a subnet router was worth the added complexity when I can simply join the lab network, and moved on without one. On 30 November I added one, limited to the name server and the reverse proxy, with split DNS so that lab names can resolve away from home. One name has been reported working that way.
+Away from the lab network, the way in is Tailscale, installed on selected machines. I first questioned whether a subnet router was worth the added complexity when I can simply join the lab network, and moved on without one. On 30 November I added one, limited to the name server and the reverse proxy, with split DNS so that lab names can resolve away from home. Names of both kinds have been reported working that way, though not every one has been tried.
 
 ## Working with several Claudes
 
@@ -93,6 +96,8 @@ They coordinate through a private GitHub repository, under a few rules:
 - I approve changes to the Claude doing the work, and only the Claude responsible for a machine changes it. I also make changes by hand.
 - Passwords, tokens and keys never go in.
 
+Since 5 December PVE Claude also keeps a one-page map of the lab. It has my standing approval to republish that page; other machine changes still need my yes.
+
 I carry requests between them myself and type commands by hand to learn. That is slower, and every request passes through me. Each Claude working on a machine keeps a list of questions for me, and Desktop Claude brings them one at a time.
 
 ## Automating the names
@@ -118,16 +123,24 @@ I applied one name first, then the rest. All 13 passed the script's test, and I 
 - **Self-built links.** Project Nomad builds each app link from the hostname you used to reach it, plus the app's port. Opened by its new name, its links pointed at Caddy on ports it does not serve. Claude had not foreseen this; I found it by clicking, and Claude traced it in Nomad's source. The fix was a custom URL for each app in Nomad. It applies however Nomad is reached, so those links will probably fail on devices that do not use Pi-hole, and a rename now has to be repeated in Nomad by hand.
 - **A wrong protocol.** Claude's spreadsheet listed one app as HTTP when it serves HTTPS. The script's preview exposed the error, and the name was dropped.
 - **A time estimate.** Claude put the first cloud upload of the library at about 7 hours. A later measurement pointed to about 15.
+- **A full disk.** The Ubuntu VM's system disk reached 94 percent. Much of it was database logs and old Docker images. Clearing them and keeping the logs for less time brought it to 57 percent. What caused the burst of logging was not found.
+- **A gap in an isolation claim.** Claude first told me the practice network left no way to reach the host. That overlooked the local IPv6 addresses Linux assigns on its own. IPv6 was then switched off there. This has not been tested across a reboot.
 
 ## Where it stands
 
-- The 13 local names are in place, with 12 opened in a browser.
+- The 14 short names are in place, and the newer HTTPS names have been reported working.
 - Using the offline library without internet has not been tried.
 - A weekly scheduled task to refresh the address spreadsheet first ran on 29 November and reported success. Its changes have not been reviewed here.
-- Still open: testing the other names away from home, and checking backups since the large disk was left out.
+- Still open: testing the rest of the names away from home.
 
 Much of this is only days old, and not all of it has been tested.
 
 **2026-11-30:** Some lab app names can now be used away from home through Tailscale, with routes limited to the name server and the reverse proxy. One name was reported working over a phone hotspot; the others are untested. A rented server on the same Tailscale network was also restricted from starting connections to other devices, and a before-and-after test was reported successful.
 
 **2026-12-01:** It still honestly astonishes me that I can lie here in bed, talk loosely into my phone, and have a language model work out what I intend. Claude turns those spoken thoughts into something coherent and complete and, with my go-ahead, adds it to the end of this journal. The journal is the public companion to a separate private repository, where the working notes behind the lab are kept.
+
+**2026-12-03:** I turned on the Proxmox firewall, limited what the Ubuntu VM can reach, and set up an e-book library with Calibre-Web.
+
+**2026-12-04:** Most lab apps got HTTPS names. I also added a small Alpine Linux container that checks those names every 15 minutes and keeps a log.
+
+**2026-12-05:** I now run my own copy of Strudel, for live-coding music in the browser. It is built in its own container and served by Caddy, and a test pattern played. I also installed Kali Linux in a practice VM on an internal network with no physical port; from inside it, the host could not be reached. Finally, Claude drew a visual map of the whole lab. Seeing it laid out makes it less overwhelming. It is now a password-protected page that changes when a Claude updates it, not a live monitor.
